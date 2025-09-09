@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dental Internacional - Tu Sonrisa es Nuestra Pasión</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #87CEEB;
+            --secondary-color: #4682B4;
+            --accent-color: #20B2AA;
+            --dark-blue: #1e3a5f;
+            --light-blue: #e6f3ff;
+            --white: #ffffff;
+            --text-dark: #333333;
+            --text-light: #666666;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--secondary-color) !important;
+        }
+
+        .navbar-nav .nav-link {
+            font-weight: 500;
+            color: var(--text-dark) !important;
+            transition: color 0.3s ease;
+            margin: 0 10px;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: var(--primary-color) !important;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80') center/cover;
+            opacity: 0.1;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--white);
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .btn-primary-custom {
+            background: linear-gradient(45deg, var(--accent-color), var(--secondary-color));
+            border: none;
+            padding: 15px 30px;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(32, 178, 170, 0.3);
+        }
+
+        .btn-primary-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(32, 178, 170, 0.4);
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--dark-blue);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            border-radius: 2px;
+        }
+
+        .service-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            height: 100%;
+            border: 1px solid rgba(135, 206, 235, 0.2);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .service-card h4 {
+            color: var(--dark-blue);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .about-section {
+            background: var(--light-blue);
+        }
+
+        .stats-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .stats-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+
+        .stats-label {
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .doctor-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .doctor-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .doctor-info {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .doctor-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--dark-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .doctor-specialty {
+            color: var(--primary-color);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin: 0 15px;
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 30px;
+            font-size: 4rem;
+            color: var(--primary-color);
+            font-family: serif;
+        }
+
+        .contact-section {
+            background: linear-gradient(135deg, var(--dark-blue) 0%, var(--secondary-color) 100%);
+            color: var(--white);
+        }
+
+        .contact-info {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .contact-form {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .form-control {
+            border: 2px solid rgba(135, 206, 235, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(135, 206, 235, 0.25);
+        }
+
+        .footer {
+            background: var(--dark-blue);
+            color: var(--white);
+            padding: 50px 0 30px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            color: var(--white);
+            border-radius: 50%;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-icons a:hover {
+            background: var(--accent-color);
+            transform: translateY(-3px);
+        }
+
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25d366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .loading {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .loading.loaded {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .hero-section {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <i class="fas fa-tooth"></i> Dental Internacional
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">Servicios</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">Nosotros</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#doctors">Doctores</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#testimonials">Testimonios</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contacto</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="hero-content">
+                        <h1 class="hero-title loading">Tu Sonrisa es Nuestra Pasión</h1>
+                        <p class="hero-subtitle loading">Clínica dental internacional con más de 15 años de experiencia brindando sonrisas perfectas con tecnología de vanguardia</p>
+                        <div class="loading">
+                            <a href="#contact" class="btn btn-primary-custom btn-lg me-3">
+                                <i class="fas fa-calendar-check"></i> Reservar Cita
+                            </a>
+                            <a href="#services" class="btn btn-outline-light btn-lg">
+                                <i class="fas fa-play"></i> Ver Servicios
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="text-center loading">
+                        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Dentista profesional" class="img-fluid rounded-3 shadow-lg">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section-padding">
+        <div class="container">
+            <h2 class="section-title loading">Nuestros Servicios</h2>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="service-card loading">
+                        <i class="fas fa-tooth service-icon"></i>
+                        <h4>Odontología General</h4>
+                        <p>Tratamientos preventivos y curativos para mantener tu salud bucal en perfecto estado con tecnología avanzada.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="service-card loading">
+                        <i class="fas fa-smile service-icon"></i>
+                        <h4>Estética Dental</h4>
+                        <p>Blanqueamientos, carillas y diseño de sonrisa para que luzcas una sonrisa radiante y perfecta.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="service-card loading">
+                        <i class="fas fa-user-md service-icon"></i>
+                        <h4>Cirugía Oral</h4>
+                        <p>Extracciones, implantes dentales y cirugías especializadas con la más alta precisión y cuidado.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="service-card loading">
+                        <i class="fas fa-child service-icon"></i>
+                        <h4>Odontopediatría</h4>
+                        <p>Cuidado dental especializado para niños en un ambiente cómodo y amigable que los tranquiliza.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="service-card loading">
+                        <i class="fas fa-compress-arrows-alt service-icon"></i>
+                        <h4>Ortodoncia</h4>
+                        <p>Brackets tradicionales, invisibles y alineadores transparentes para corregir la posición de tus dientes.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="service-card loading">
+                        <i class="fas fa-x-ray service-icon"></i>
+                        <h4>Radiología Dental</h4>
+                        <p>Diagnóstico preciso con tecnología de rayos X digital de última generación para mejores resultados.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section section-padding">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h2 class="section-title text-start loading">¿Quiénes Somos?</h2>
+                    <p class="loading">Dental Internacional es una clínica líder en el cuidado dental con más de 15 años de experiencia. Nuestro compromiso es brindar atención odontológica de la más alta calidad utilizando tecnología de vanguardia y un equipo de profesionales altamente capacitados.</p>
+                    
+                    <p class="loading">Nos especializamos en tratamientos integrales, desde odontología preventiva hasta procedimientos estéticos avanzados, siempre priorizando la comodidad y satisfacción de nuestros pacientes.</p>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <div class="stats-card loading">
+                                <div class="stats-number">15+</div>
+                                <div class="stats-label">Años de Experiencia</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="stats-card loading">
+                                <div class="stats-number">10,000+</div>
+                                <div class="stats-label">Pacientes Satisfechos</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="stats-card loading">
+                                <div class="stats-number">25+</div>
+                                <div class="stats-label">Profesionales</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="stats-card loading">
+                                <div class="stats-number">100%</div>
+                                <div class="stats-label">Tecnología Avanzada</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="loading">
+                        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Clínica dental moderna" class="img-fluid rounded-3 shadow-lg">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctors Section -->
+    <section id="doctors" class="section-padding">
+        <div class="container">
+            <h2 class="section-title loading">Nuestros Doctores</h2>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="doctor-card loading">
+                        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Dr. Ana María González" class="doctor-img">
+                        <div class="doctor-info">
+                            <h4 class="doctor-name">Dra. Ana María González</h4>
+                            <p class="doctor-specialty">Directora y Odontóloga General</p>
+                            <p>Especialista en estética dental con 18 años de experiencia. Graduada de la Universidad Central con múltiples especializaciones internacionales.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="doctor-card loading">
+                        <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Dr. Carlos Mendoza" class="doctor-img">
+                        <div class="doctor-info">
+                            <h4 class="doctor-name">Dr. Carlos Mendoza</h4>
+                            <p class="doctor-specialty">Cirujano Oral y Maxilofacial</p>
+                            <p>Experto en implantes dentales y cirugía oral. Certificado por la Asociación Internacional de Cirujanos Orales con 15 años de experiencia.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="doctor-card loading">
+                        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Dra. Laura Pérez" class="doctor-img">
+                        <div class="doctor-info">
+                            <h4 class="doctor-name">Dra. Laura Pérez</h4>
+                            <p class="doctor-specialty">Ortodoncista</p>
+                            <p>Especialista en ortodoncia invisible y tradicional. Certificada en sistemas Invisalign con más de 12 años transformando sonrisas.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="doctor-card loading">
+                        <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Dr. Miguel Torres" class="doctor-img">
+                        <div class="doctor-info">
+                            <h4 class="doctor-name">Dr. Miguel Torres</h4>
+                            <p class="doctor-specialty">Endodoncista</p>
+                            <p>Especialista en tratamientos de conducto y endodoncia. Experto en técnicas mínimamente invasivas con tecnología de última generación.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="doctor-card loading">
+                        <img src="https://images.unsplash.com/photo-1651008376811-b90baee60c1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Dra. Sofia Ramírez" class="doctor-img">
+                        <div class="doctor-info">
+                            <h4 class="doctor-name">Dra. Sofía Ramírez</h4>
+                            <p class="doctor-specialty">Odontopediatra</p>
+                            <p>Especialista en odontología infantil. Experta en crear experiencias positivas para niños con técnicas de relajación y sedación consciente.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="doctor-card loading">
+                        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Dr. Roberto Silva" class="doctor-img">
+                        <div class="doctor-info">
+                            <h4 class="doctor-name">Dr. Roberto Silva</h4>
+                            <p class="doctor-specialty">Periodoncista</p>
+                            <p>Especialista en enfermedades de las encías y periodonto. Certificado en técnicas regenerativas y cirugía periodontal avanzada.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="about-section section-padding">
+        <div class="container">
+            <h2 class="section-title loading">Lo Que Dicen Nuestros Pacientes</h2>
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="testimonial-card loading">
+                        <p>Excelente atención y profesionalismo. La Dra. González me devolvió la confianza en mi sonrisa. Los resultados superaron mis expectativas completamente.</p>
+                        <div class="d-flex align-items-center mt-3">
+                            <img src="https://images.unsplash.com/photo-1494790108755-2616b612b5bb?ixlib=rb-4.0.3&auto=format&fit=crop&w=50&q=80" alt="María" class="rounded-circle me-3" width="50">
+                            <div>
+                                <strong>María López</strong><br>
+                                <small class="text-muted">Cliente desde 2020</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="testimonial-card loading">
+                        <p>Mi hijo tenía miedo al dentista, pero la Dra. Sofía lo tranquilizó completamente. Ahora viene feliz a sus citas. Profesionales excepcionales.</p>
+                        <div class="d-flex align-items-center mt-3">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=50&q=80" alt="Carlos" class="rounded-circle me-3" width="50">
+                            <div>
+                                <strong>Carlos Mendez</strong><br>
+                                <small class="text-muted">Cliente desde 2019</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="testimonial-card loading">
+                        <p>Los implantes que me realizó el Dr. Carlos quedaron perfectos. La clínica cuenta con la mejor tecnología y un trato muy humano y cálido.</p>
+                        <div class="d-flex align-items-center mt-3">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=50&q=80" alt="Ana" class="rounded-circle me-3" width="50">
+                            <div>
+                                <strong>Ana Patricia Rivera</strong><br>
+                                <small class="text-muted">Cliente desde 2021</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section section-padding">
+        <div class="container">
+            <h2 class="section-title text-white loading">Contacto</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="contact-info loading">
+                        <h4 class="mb-4"><i class="fas fa-map-marker-alt me-2"></i> Información de Contacto</h4>
+                        
+                        <div class="mb-3">
+                            <i class="fas fa-map-marker-alt me-2"></i>
+                            <strong>Dirección:</strong><br>
+                            Av. Principal 123, Centro Médico Internacional<br>
+                            Lima, Perú
+                        </div>
+                        
+                        <div class="mb-3">
+                            <i class="fas fa-phone me-2"></i>
+                            <strong>Teléfonos:</strong><br>
+                            +51 1 234-5678<br>
+                            +51 987-654-321
+                        </div>
+                        
+                        <div class="mb-3">
+                            <i class="fas fa-envelope me-2"></i>
+                            <strong>Email:</strong><br>
+                            info@dentalinternacional.com<br>
+                            citas@dentalinternacional.com
+                        </div>
+                        
+                        <div class="mb-4">
+                            <i class="fas fa-clock me-2"></i>
+                            <strong>Horarios:</strong><br>
+                            Lunes a Viernes: 8:00 AM - 8:00 PM<br>
+                            Sábados: 9:00 AM - 5:00 PM<br>
+                            Domingos: Solo emergencias
+                        </div>
+                        
+                        <div class="social-icons">
+                            <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                            <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="contact-form loading">
+                        <h4 class="mb-4 text-dark"><i class="fas fa-calendar-check me-2"></i> Reservar Cita</h4>
+                        <form id="contactForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <input type="text" class="form-control" placeholder="Nombre completo" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <input type="email" class="form-control" placeholder="Correo electrónico" required>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <input type="tel" class="form-control" placeholder="Teléfono" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <input type="date" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <select class="form-control" required>
+                                    <option value="">Seleccionar servicio</option>
+                                    <option value="general">Odontología General</option>
+                                    <option value="estetica">Estética Dental</option>
+                                    <option value="cirugia">Cirugía Oral</option>
+                                    <option value="pediatria">Odontopediatría</option>
+                                    <option value="ortodoncia">Ortodoncia</option>
+                                    <option value="radiologia">Radiología Dental</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <textarea class="form-control" rows="4" placeholder="Mensaje adicional (opcional)"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary-custom w-100">
+                                <i class="fas fa-paper-plane me-2"></i> Enviar Solicitud
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5><i class="fas fa-tooth me-2"></i> Dental Internacional</h5>
+                    <p>Comprometidos con tu sonrisa desde hace más de 15 años. Tecnología de vanguardia y atención personalizada para cada paciente.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 mb-4">
+                    <h5>Servicios</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#services" class="text-light">Odontología General</a></li>
+                        <li><a href="#services" class="text-light">Estética Dental</a></li>
+                        <li><a href="#services" class="text-light">Cirugía Oral</a></li>
+                        <li><a href="#services" class="text-light">Ortodoncia</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 mb-4">
+                    <h5>Enlaces</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#home" class="text-light">Inicio</a></li>
+                        <li><a href="#about" class="text-light">Nosotros</a></li>
+                        <li><a href="#doctors" class="text-light">Doctores</a></li>
+                        <li><a href="#contact" class="text-light">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5>Contacto Rápido</h5>
+                    <p><i class="fas fa-map-marker-alt me-2"></i> Av. Principal 123, Lima, Perú</p>
+                    <p><i class="fas fa-phone me-2"></i> +51 1 234-5678</p>
+                    <p><i class="fas fa-envelope me-2"></i> info@dentalinternacional.com</p>
+                    <p><i class="fas fa-clock me-2"></i> Lun-Vie: 8AM-8PM</p>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p>&copy; 2024 Dental Internacional. Todos los derechos reservados.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p>Diseñado con <i class="fas fa-heart text-danger"></i> para tu sonrisa perfecta</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/51987654321" class="floating-whatsapp" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Loading Animation on Scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('loaded');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all loading elements
+        document.querySelectorAll('.loading').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar background change on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+                navbar.style.backdropFilter = 'blur(15px)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+                navbar.style.backdropFilter = 'blur(10px)';
+            }
+        });
+
+        // Form submission handler
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show success message
+            const button = this.querySelector('button[type="submit"]');
+            const originalText = button.innerHTML;
+            
+            button.innerHTML = '<i class="fas fa-check me-2"></i> ¡Enviado exitosamente!';
+            button.classList.add('btn-success');
+            button.disabled = true;
+            
+            // Reset form after 3 seconds
+            setTimeout(() => {
+                this.reset();
+                button.innerHTML = originalText;
+                button.classList.remove('btn-success');
+                button.disabled = false;
+            }, 3000);
+        });
+
+        // Counter animation for statistics
+        function animateCounter(element, target) {
+            let current = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(current) + (target > 100 ? '+' : '%');
+            }, 20);
+        }
+
+        // Initialize counters when stats section is visible
+        const statsObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counters = entry.target.querySelectorAll('.stats-number');
+                    counters.forEach(counter => {
+                        const target = parseInt(counter.textContent);
+                        animateCounter(counter, target);
+                    });
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        });
+
+        const aboutSection = document.getElementById('about');
+        if (aboutSection) {
+            statsObserver.observe(aboutSection);
+        }
+
+        // Add loading class to initial elements
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                document.querySelectorAll('.loading').forEach(el => {
+                    el.classList.add('loaded');
+                });
+            }, 200);
+        });
+
+        // Mobile menu close on link click
+        document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                const navbarToggler = document.querySelector('.navbar-toggler');
+                const navbarCollapse = document.querySelector('.navbar-collapse');
+                
+                if (navbarCollapse.classList.contains('show')) {
+                    navbarToggler.click();
+                }
+            });
+        });
+
+        // Add hover effects for service cards
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(-10px) scale(1)';
+            });
+        });
+
+        // Add click effect for buttons
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                let ripple = document.createElement('span');
+                ripple.classList.add('ripple');
+                this.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+    </script>
+
+    <style>
+        /* Additional ripple effect styles */
+        .btn {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple-animation 0.6s linear;
+            background-color: rgba(255, 255, 255, 0.6);
+        }
+        
+        @keyframes ripple-animation {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+    </style>
+</body>
+</html>
